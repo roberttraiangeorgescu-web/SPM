@@ -77,6 +77,7 @@ class WebJourneys(unittest.TestCase):
         self.action("send-share").click()
         self.assertIn("Completed sessions: 1", p.evaluate("window.sentSummary"))
         self.assertNotIn("12.5", p.evaluate("window.sentSummary"))
+        self.assertIn("https://roberttraiangeorgescu-web.github.io/SPM/#program", p.evaluate("window.sentSummary"))
         self.action("close").click()
         p.get_by_role("link", name="Journal").click()
         self.action("record").click()

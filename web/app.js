@@ -31,6 +31,7 @@ const main = document.querySelector('#main');
 const sheet = document.querySelector('#sheet');
 const body = document.querySelector('#sheet-body');
 const prefix = journalPrefix;
+const publicSite = 'https://roberttraiangeorgescu-web.github.io/SPM/';
 const today = () => dateKey(new Date());
 const human = (key, options) => parseDay(key).toLocaleDateString(lang('ro-RO','en-GB'), options);
 const longDate = key => human(key,{weekday:'long',day:'numeric',month:'long'});
@@ -244,7 +245,7 @@ function sharePreview() {
 async function sendShare() {
   const start=parseDay(viewing.key);
   let text=summaryText(Array.from({length:7},(_,i)=>dateKey(addDays(start,i))));
-  if (location.protocol==='https:' && !window.SPMAndroid) text+='\n'+new URL('./#program',location.href).href;
+  text+='\n'+publicSite+'#program';
   if(window.SPMAndroid?.shareText){window.SPMAndroid.shareText(text,locale);return;}
   if(navigator.share){await navigator.share({text});return;}
   try {
@@ -258,7 +259,7 @@ function installInfo() {
   const installed=!!window.SPMAndroid||matchMedia('(display-mode: standalone)').matches;
   if(document.documentElement.hasAttribute('data-portable') || location.protocol==='file:'){
     openSheet('install',null,sheetTitle(lang('Pe telefon','On your phone'),tr('appName'))+
-      '<p>'+lang('Aceasta este copia portabilă a site-ului. Pe Android, deschide fișierul APK al pilotului pentru instalare. Versiunea web găzduită pe HTTPS se poate instala din Chrome.','This is the portable copy of the website. On Android, open the pilot APK to install it. The HTTPS-hosted website can also be installed from Chrome.')+'</p>');
+      '<p>'+lang('Aceasta este copia portabilă a site-ului. Pe Android, deschide fișierul APK al pilotului pentru instalare. Versiunea web găzduită pe HTTPS se poate instala din Chrome.','This is the portable copy of the website. On Android, open the pilot APK to install it. The HTTPS-hosted website can also be installed from Chrome.')+'</p><a class="primary" href="'+publicSite+'">'+lang('Deschide site-ul SPM','Open the SPM website')+icon('up')+'</a>');
     return;
   }
   openSheet('install',null,sheetTitle(tr('onPhone'),tr('appName'))+'<p class="lead">'+(installed?tr('alreadyApp'):tr('howInstall'))+'</p><p>'+tr('offline')+'</p>'+

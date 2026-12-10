@@ -6,7 +6,7 @@ A bilingual Romanian and English training companion based on five Romanian worko
 
 From the repository root, run `python3 -m http.server 3000 --directory web` and visit port 3000. No application dependencies, credentials or backend are required. The installable web app and its offline cache require HTTPS or localhost. Serve the whole `web/` directory on the same origin. On a new deployment, change the cache version in `web/sw.js` when shell assets change.
 
-Run `python3 scripts/package_web.py` to produce `dist/SPM-website.zip` for static hosting and `dist/SPM.html` for an offline browser demo. Keep the portable file in a consistent location to retain its local journal. For GitHub Pages, select **GitHub Actions** as the source in **Settings → Pages**, then run **Publish SPM website** from Actions. The deployment workflow is manual.
+Run `python3 scripts/package_web.py` to produce `dist/SPM-website.zip` for static hosting and `dist/SPM.html` for an offline browser demo. Keep the portable file in a consistent location to retain its local journal. The public website is [SPM on GitHub Pages](https://roberttraiangeorgescu-web.github.io/SPM/). GitHub Pages serves the root of the `gh-pages` branch. After testing and pushing the source commit to `main`, run `./scripts/publish-pages.sh` to publish the `web/` tree. It makes a fast-forward deployment commit and safely skips an unchanged website.
 
 ## Build the Android pilot
 

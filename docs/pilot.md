@@ -31,7 +31,7 @@ As a provisional decision rule, expand the pilot if at least 20 of the 40 starte
 
 The first pricing evidence should come from a transparent paid offer with clear terms, cancellation, privacy and verified payment handling. At €3.99 per month, even €1 million in annual gross subscription revenue would require roughly 20,900 paying subscribers maintained for a year, before tax, fees, churn, support or acquisition costs. Gross revenue and founder profit are different measures. Price, conversion and customer acquisition cost remain open.
 
-Before public launch, have the owner review the public name and localisation, get qualified review of the exercise and nutrition copy, select hosting and support contacts, and prepare Play production signing and the Data Safety declaration. The pilot contains no accounts, tracking SDKs, health-data server or live billing. Revisit privacy and consent if those choices change.
+The public web pilot uses GitHub Pages. Before a paid or Play Store launch, have the owner review the public name and localisation, get qualified review of the exercise and nutrition copy, select support contacts, and prepare production signing and the Play Data Safety declaration. The pilot contains no accounts, tracking SDKs, health-data server or live billing. Revisit privacy and consent if those choices change.
 
 **English listing draft.** SPM — Success Per Minute puts your weekly workout, your last set and a small daily action in one offline journal. Log a session, try a Romanian meal and share a weekly summary you control.
 
