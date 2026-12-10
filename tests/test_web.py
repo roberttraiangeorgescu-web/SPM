@@ -192,6 +192,22 @@ class WebJourneys(unittest.TestCase):
         expect(self.action("finish")).to_be_disabled()
         expect(p.locator("#last-entry")).to_contain_text("25 kg")
 
+    def test_privacy_policy_is_bilingual_and_available_offline(self):
+        p = self.page
+        p.locator("#language").select_option("ro")
+        p.evaluate("navigator.serviceWorker.ready")
+        p.wait_for_function("Boolean(navigator.serviceWorker.controller)")
+        self.context.set_offline(True)
+        self.action("privacy").click()
+        p.get_by_role("link", name="Politica de confidențialitate").click()
+        expect(p).to_have_url(self.url+"privacy.html#ro")
+        expect(p.locator("#ro h1")).to_have_text("Politica de confidențialitate")
+        p.get_by_role("link", name="English").click()
+        expect(p.locator("#en h1")).to_have_text("Privacy policy")
+        expect(p.locator("#en")).to_contain_text("no Internet permission")
+        p.get_by_role("link", name="SPM · Success Per Minute").click()
+        expect(p.locator("h1")).to_have_text("Planul de azi.")
+
     def test_every_recipe_and_exercise_has_both_languages(self):
         result = self.page.evaluate("""() => {
           const missing = Object.values(plans).flatMap(p=>p.exercises).filter(id=>!exerciseNames[id]);

@@ -1,6 +1,7 @@
 package ro.spm.app;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -10,6 +11,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -18,10 +20,13 @@ import java.util.Collections;
 /** Offline WebView for the same assets served by the website. No network permission. */
 public final class MainActivity extends Activity {
     private static final String HOST = "spm.invalid";
+    private static final String SUPPORT_PAGE = "https://github.com/roberttraiangeorgescu-web/SPM/issues";
     private WebView web;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        FrameLayout content = new FrameLayout(this);
+        content.setBackgroundColor(0xff191c19);
         web = new WebView(this);
         web.setBackgroundColor(0xff191c19);
         web.getSettings().setJavaScriptEnabled(true);
@@ -32,7 +37,17 @@ public final class MainActivity extends Activity {
         web.addJavascriptInterface(new Share(), "SPMAndroid");
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return !isLocal(request.getUrl());
+                Uri uri = request.getUrl();
+                if (isLocal(uri)) return false;
+                if (request.isForMainFrame() && request.hasGesture() && SUPPORT_PAGE.equals(uri.toString())) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                    } catch (ActivityNotFoundException ignored) {
+                        android.widget.Toast.makeText(MainActivity.this, SUPPORT_PAGE,
+                                android.widget.Toast.LENGTH_LONG).show();
+                    }
+                }
+                return true;
             }
 
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
@@ -55,15 +70,18 @@ public final class MainActivity extends Activity {
             }
         });
         if (android.os.Build.VERSION.SDK_INT >= 30) {
-            web.setOnApplyWindowInsetsListener((view, insets) -> {
+            content.setOnApplyWindowInsetsListener((view, insets) -> {
                 android.graphics.Insets bars = insets.getInsets(
                         WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
                 view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-                return insets;
+                return WindowInsets.CONSUMED;
             });
             getWindow().setDecorFitsSystemWindows(false);
         }
-        setContentView(web);
+        getWindow().setStatusBarColor(0xff191c19);
+        getWindow().setNavigationBarColor(0xff191c19);
+        content.addView(web);
+        setContentView(content);
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::navigateBack);

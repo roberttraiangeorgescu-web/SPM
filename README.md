@@ -25,6 +25,10 @@ On other hosts, install SDK Platform 36 and Build Tools 35.0.0 using Android Stu
 
 The script preserves a local pilot key at the specified path. Keep that key to install subsequent pilot updates over the same package without losing test data. The local pilot signing configuration is for testing. A Play release requires owner-controlled production signing, an Android App Bundle and Play Console listing and declarations.
 
+## Build the Google Play candidate
+
+Run `ANDROID_HOME=/workspace/scratch/spm-android-sdk SPM_TOOL_CACHE=/workspace/scratch/spm-release-tools ./android/build.sh --bundle` to validate and write `dist/spm-release-unsigned.aab`. Run `python3 scripts/package_play_listing.py` to package the English and Romanian store assets. An owner-controlled upload signature and Play Console submission are still required. [Release instructions](docs/play-release.md)
+
 ## Verify the user flows
 
 ```sh

@@ -1,0 +1,14 @@
+{
+  "en-US": {
+    "title": "SPM — Success Per Minute",
+    "short_description": "Log your workout sets, try Romanian recipes and build a weekly routine.",
+    "full_description": "Back at the gym and trying to remember your last set? Open SPM, choose an exercise and see what you logged last time. Enter reps and weight or the minutes you walked. The journal saves each entry as you go.\n\nFollow two weekly strength sessions, an alternating Saturday circuit and optional recovery days. A short daily action helps you prepare for a session, plan a meal or wind down. Browse six Romanian recipes, from vegetable ciorbă to mămăligă with cheese.\n\nSPM works offline from the first launch, without an account. Switch between English and Romanian without losing your journal. You decide whether to share a weekly summary. Sleep, energy and individual sets stay on your device.\n\nDesigned for general fitness and personal record-keeping. SPM does not diagnose, treat, cure or prevent medical conditions. Get professional advice for medical decisions.",
+    "release_notes": "Log sets and timed movement, keep a recovery journal, save Romanian recipes and switch between English and Romanian. The privacy policy is available inside the app, including offline."
+  },
+  "ro": {
+    "title": "SPM — Success Per Minute",
+    "short_description": "Notează seriile, încearcă rețete românești și urmărește programul săptămânal.",
+    "full_description": "Ai revenit la sală și vrei să știi cu ce greutate ai lucrat data trecută? Deschide SPM, alege exercițiul și vezi ultima înregistrare. Notează repetările și greutatea sau minutele de mers. Jurnalul salvează fiecare înregistrare pe loc.\n\nAi două antrenamente de forță pe săptămână, un circuit o dată la două sâmbete și zile în care poți alege recuperarea. O acțiune scurtă te ajută să pregătești un antrenament, să alegi o masă sau să te liniștești seara. Găsești șase rețete românești, de la ciorbă de legume la mămăligă cu brânză.\n\nSPM funcționează offline de la prima deschidere, fără cont. Poți schimba limba între română și engleză fără să pierzi înregistrările. Tu alegi dacă distribui un rezumat al săptămânii. Somnul, energia și seriile individuale rămân pe dispozitiv.\n\nAplicația este destinată activității fizice generale și jurnalului personal. SPM nu diagnostichează, nu tratează, nu vindecă și nu previne afecțiuni medicale. Pentru decizii medicale, cere sfatul unui specialist.",
+    "release_notes": "Notează seriile și durata mișcării, ține un jurnal de recuperare, salvează rețete românești și schimbă limba între română și engleză. Politica de confidențialitate este disponibilă în aplicație și offline."
+  }
+}
