@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191c19">
+  <meta name="description" content="Success Per Minute îți pune în buzunar programul de sală, jurnalul de serii și idei de mese românești.">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" href="./assets/barlow-condensed-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <title>SPM · Success Per Minute</title>
+  <script defer src="./data.js"></script>
+  <script defer src="./i18n.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Sari la conținut</a>
+  <header class="mast"><div class="mast-inner">
+    <a class="brand" href="#azi" aria-label="SPM · Success Per Minute"><i class="brand-mark" aria-hidden="true"><b></b><b></b><b></b></i>SPM<span>.</span><small>Success<br>Per Minute</small></a>
+    <nav aria-label="Navigare principală" id="nav"></nav>
+    <div class="top-tools"><label class="locale-selector"><select id="language" aria-label="Limbă / Language"><option value="ro">RO</option><option value="en">EN</option></select></label><button class="install" data-action="install"><i data-icon="phone"></i><span>Aplicația</span></button></div>
+  </div></header>
+  <main id="main" tabindex="-1"></main>
+  <footer><span class="footer-brand">SPM<span>.</span></span><span>Jurnal personal de antrenament</span><button class="text-btn" data-action="privacy">Datele mele <i data-icon="lock"></i></button></footer>
+  <dialog id="sheet" aria-labelledby="dialog-title">
+    <div class="sheet-top"><span class="micro">SPM / SUCCESS PER MINUTE</span><button type="button" class="icon-btn" data-action="close" aria-label="Închide"><i data-icon="close"></i></button></div>
+    <div id="sheet-body"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <noscript>Activează JavaScript pentru jurnal. / Enable JavaScript to use the journal.</noscript>
+</body>
+</html>
