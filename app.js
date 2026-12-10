@@ -266,7 +266,9 @@ function installInfo() {
   (installPrompt&&!installed?action('install-now',tr('install')+' '+icon('phone'),'primary'):''));
 }
 function privacy() {
-  openSheet('privacy',null,sheetTitle(tr('privacy'),tr('myData'))+'<p>'+tr('dataBody')+'</p><p>'+tr('dataShare')+'</p>'+action('erase-confirm',tr('deleteData'),'outline'));
+  const base=document.documentElement.hasAttribute('data-portable')?publicSite:'./';
+  const notice='<p><a class="policy-link" href="'+base+'privacy.html#'+locale+'">'+lang('Politica de confidențialitate','Privacy policy')+'</a></p>';
+  openSheet('privacy',null,sheetTitle(tr('privacy'),tr('myData'))+'<p>'+tr('dataBody')+'</p><p>'+tr('dataShare')+'</p>'+notice+action('erase-confirm',tr('deleteData'),'outline'));
 }
 function handleError(err) {
   if(err.name==='AbortError')return;

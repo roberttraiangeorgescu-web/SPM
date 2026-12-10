@@ -205,3 +205,5 @@ fieldset{padding:0;border:0;margin:0}
 @media(max-width:370px){.top-tools .install span{display:none}.top-tools .install{min-width:36px}.brand small{font-size:8px}}
 .last-entry{margin:-6px 0 0;color:var(--muted);font-size:13px}
 .undo-entry{display:flex;margin:-8px 0 12px;padding:4px 0;text-decoration:underline}
+
+.policy-link{text-decoration:underline;text-underline-offset:3px}
